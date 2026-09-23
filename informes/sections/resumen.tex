@@ -1,0 +1,17 @@
+% Resumen en Español
+\section*{Resumen}
+Este artículo presenta el modelado cinemático directo, la simulación numérica y la implementación en hardware de un brazo robótico articulado de 4 grados de libertad (3 DOF para posicionamiento espacial más un efector final tipo pinza). El modelo matemático se formula mediante la convención de Denavit-Hartenberg (D-H) para obtener las matrices de transformación homogénea que determinan la posición ($x, y, z$) y orientación del efector final a partir de los ángulos de articulación ($\theta_1, \theta_2, \theta_3, \theta_4$). Se valida el modelo cinemático mediante una simulación en MATLAB, comprobando el alcance espacial y el volumen de trabajo. Finalmente, se detalla la arquitectura de control incrustado utilizando un microcontrolador ESP32 bajo el marco de desarrollo ESP-IDF, integrado con un controlador PWM I2C PCA9685 para accionar los servomotores MG90S.
+
+\vspace{0.3cm}
+\noindent \textbf{Palabras Clave:} Brazo robótico; Cinemática directa; Denavit-Hartenberg; ESP32; ESP-IDF; PCA9685; MATLAB.
+
+\vspace{0.6cm}
+
+% Abstract en Inglés
+\section*{Abstract}
+This paper presents the forward kinematic modeling, numerical simulation, and hardware implementation of a 4-degree-of-freedom articulated robotic arm (3 DOF for spatial positioning plus a gripper end-effector). The mathematical model is formulated using the Denavit-Hartenberg (D-H) convention to derive the homogeneous transformation matrices that determine the end-effector position ($x, y, z$) and orientation from joint angles ($\theta_1, \theta_2, \theta_3, \theta_4$). The kinematic model is validated through a MATLAB simulation, verifying workspace reachability and spatial tracking. Finally, the embedded control architecture is detailed using an ESP32 microcontroller running ESP-IDF, integrated with a PCA9685 I2C PWM driver to actuate MG90S servomotors.
+
+\vspace{0.3cm}
+\noindent \textbf{Keywords:} Robotic arm; Forward kinematics; Denavit-Hartenberg; ESP32; ESP-IDF; PCA9685; MATLAB.
+
+\vspace{0.8cm}

@@ -1,0 +1,156 @@
+\section*{Metodología}
+El manipulador consta de una articulación rotacional en la base ($\theta_1$, giro sobre el eje Z), un hombro ($\theta_2$, elevación), un codo ($\theta_3$, extensión) y la apertura/cierre del efector final ($\theta_4$). En la Figura~\ref{fig:brazo_prototipo} se observa el prototipo físico desarrollado.
+
+\begin{figure}[h!]
+    \centering
+    % Asegúrate de tener la imagen brazo1.jpg en el directorio del proyecto
+    \includegraphics[width=0.45\textwidth]{img/brazo1.jpg}
+    \caption{Prototipo del brazo robótico articulado impreso en 3D.}
+    \label{fig:brazo_prototipo}
+\end{figure}
+
+\subsection*{1. Parámetros Denavit-Hartenberg (D-H)}
+La tabla de parámetros D-H se define a partir de las longitudes físicas de los eslabones ($L_1$: altura de la base, $L_2$: longitud del brazo, $L_3$: longitud del antebrazo hasta la muñeca)~\parencite{Wolf2017}:
+
+\begin{table}[h!]
+\centering
+\caption{Parámetros Denavit-Hartenberg del brazo robótico.}
+\label{tab:dh_params}
+\begin{tabular}{ccccc}
+\toprule
+Eslabón $i$ & $\theta_i$ (Ángulo) & $\alpha_i$ (Torsión) & $a_i$ (Longitud) & $d_i$ (Desplazamiento) \\
+\midrule
+1 & $\theta_1^*$ & $90^\circ$ & $0$ & $L_1$ \\
+2 & $\theta_2^*$ & $0^\circ$ & $L_2$ & $0$ \\
+3 & $\theta_3^*$ & $0^\circ$ & $L_3$ & $0$ \\
+4 & $\theta_4^*$ & $0^\circ$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La matriz de transformación homogénea general $A_i$ de cada eslabón es:
+
+\begin{equation}
+A_i = \begin{bmatrix}
+\cos\theta_i & -\sin\theta_i \cos\alpha_i & \sin\theta_i \sin\alpha_i & a_i \cos\theta_i \\
+\sin\theta_i & \cos\theta_i \cos\alpha_i & -\cos\theta_i \sin\alpha_i & a_i \sin\theta_i \\
+0 & \sin\alpha_i & \cos\alpha_i & d_i \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+\end{equation}
+
+La matriz de transformación total $T_0^4 = A_1 A_2 A_3 A_4$ entrega la posición ($x, y, z$) del efector final en función de los ángulos expresados en radianes.
+
+\subsection*{2. Simulación en MATLAB}
+Se utilizó un script numérico con matrices de transformación homogénea para mapear la posición del efector final:
+
+\begin{verbatim}
+% Script para simulación de cinemática directa de brazo 3-DOF + Gripper
+clear; clc;
+
+% Longitudes físicas de eslabones (en mm)
+L1 = 70;  % Altura de la base al eje del hombro
+L2 = 80;  % Brazo
+L3 = 80;  % Antebrazo
+
+% Definición de ángulos articulares en grados
+theta1 = 45;  % Base
+theta2 = 30;  % Hombro
+theta3 = -20; % Codo
+
+% Conversión a radianes
+th1 = deg2rad(theta1);
+th2 = deg2rad(theta2);
+th3 = deg2rad(theta3);
+
+% Matrices de transformación
+T01 = [cos(th1) 0  sin(th1) 0;
+       sin(th1) 0 -cos(th1) 0;
+       0        1  0        L1;
+       0        0  0        1];
+
+T12 = [cos(th2) -sin(th2) 0 L2*cos(th2);
+       sin(th2)  cos(th2) 0 L2*sin(th2);
+       0         0        1 0;
+       0         0        0 1];
+
+T23 = [cos(th3) -sin(th3) 0 L3*cos(th3);
+       sin(th3)  cos(th3) 0 L3*sin(th3);
+       0         0        1 0;
+       0         0        0 1];
+
+T03 = T01 * T12 * T23;
+
+% Extracción de coordenadas del efector final
+P_x = T03(1,4);
+P_y = T03(2,4);
+P_z = T03(3,4);
+
+fprintf('Posición efector final: X = %.2f mm, Y = %.2f mm, Z = %.2f mm\n', P_x, P_y, P_z);
+\end{verbatim}
+
+\subsection*{3. Arquitectura Hardware y Diagrama de Bloques}
+El control de los servomotores requiere generación de ancho de pulso (PWM) de 50 Hz con resolución suficiente para evitar variaciones o saltos en las articulaciones. 
+
+En la Figura~\ref{fig:diagrama_bloques} se muestra el diagrama de bloques del hardware implementado.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[auto, node distance=1.8cm, >=Stealth,
+    block/.style={rectangle, draw, fill=blue!8, text width=2.8cm, text centered, rounded corners, minimum height=1.2cm, font=\small},
+    pwr/.style={rectangle, draw, fill=orange!15, text width=2.5cm, text centered, rounded corners, minimum height=1cm, font=\small}]
+
+    % Nodos del diagrama
+    \node [block] (esp32) {\textbf{ESP32 (3.3V)}\\ESP-IDF / FreeRTOS};
+    \node [block, right=1.5cm of esp32] (pca) {\textbf{PCA9685}\\Driver PWM 16-Ch\\(VCC: 3.3V, V+: 5V)};
+    \node [block, right=1.5cm of pca] (servos) {\textbf{4x Servos MG90S}\\Base, Hombro,\\Codo, Pinza};
+    \node [pwr, below=1cm of pca] (pwr) {\textbf{Fuente Externa}\\5V DC / 3A};
+
+    % Conexiones de datos y alimentación
+    \draw [->, thick] (esp32) -- node[above, font=\scriptsize] {Bus I2C} node[below, font=\tiny] {GPIO21/22} (pca);
+    \draw [->, thick] (pca) -- node[above, font=\scriptsize] {4x PWM} node[below, font=\tiny] {50Hz} (servos);
+    \draw [->, thick, dashed] (pwr) -- node[right, font=\scriptsize] {Potencia 5V} (pca);
+
+\end{tikzpicture}
+\caption{Diagrama de bloques de la integración de hardware y control de potencia.}
+\label{fig:diagrama_bloques}
+\end{figure}
+
+\subsection*{4. Control Embebido en ESP-IDF}
+A continuación se presenta el fragmento del controlador I2C sobre ESP-IDF v5.x utilizado para comunicar el microcontrolador con el driver PCA9685:
+
+\begin{verbatim}
+#include "driver/i2c_master.h"
+#include "esp_log.h"
+
+#define I2C_MASTER_SCL_IO    22
+#define I2C_MASTER_SDA_IO    21
+#define I2C_MASTER_NUM       I2C_NUM_0
+#define PCA9685_ADDR         0x40
+
+static const char *TAG = "PCA9685_CONTROL";
+
+void i2c_master_init(i2c_master_bus_handle_t *bus_handle) {
+    i2c_master_bus_config_t i2c_mst_config = {
+        .clk_source = I2C_CLK_SRC_DEFAULT,
+        .i2c_port = I2C_MASTER_NUM,
+        .scl_io_num = I2C_MASTER_SCL_IO,
+        .sda_io_num = I2C_MASTER_SDA_IO,
+        .glitch_ignore_cnt = 7,
+        .flags.enable_internal_pullup = true,
+    };
+    ESP_ERROR_CHECK(i2c_new_master_bus(&i2c_mst_config, bus_handle));
+}
+
+void set_servo_angle(i2c_master_dev_handle_t dev_handle, uint8_t channel, float angle) {
+    uint16_t off_count = (uint16_t)(102 + (angle / 180.0f) * (512 - 102));
+    uint8_t reg_base = 0x06 + (4 * channel);
+    uint8_t write_buf[5] = {
+        reg_base,
+        0x00, 0x00,                 
+        off_count & 0xFF,           
+        (off_count >> 8) & 0x0F     
+    };
+    ESP_ERROR_CHECK(i2c_master_transmit(dev_handle, write_buf, sizeof(write_buf), -1));
+}
+\end{verbatim}

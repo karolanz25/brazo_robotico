@@ -1,0 +1,89 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{apa/apasortcite//global/global/global}
+    \entry{Wolf2017}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=ac46dc0f06f374c3e3adac7cdebe42ab}{%
+           family={Wolf},
+           familyi={W\bibinitperiod},
+           given={Marilyn},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Morgan Kaufmann}%
+      }
+      \strng{namehash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{fullhash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{fullhashraw}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{bibnamehash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{authorbibnamehash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{authornamehash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{authorfullhash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{authorfullhashraw}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{4th}
+      \field{title}{Computers as Components: Principles of Embedded Computing System Design}
+      \field{year}{2017}
+    \endentry
+  \enddatalist
+  \datalist[entry]{apa/global//global/global/global}
+    \entry{Wolf2017}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=ac46dc0f06f374c3e3adac7cdebe42ab}{%
+           family={Wolf},
+           familyi={W\bibinitperiod},
+           given={Marilyn},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Morgan Kaufmann}%
+      }
+      \strng{namehash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{fullhash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{fullhashraw}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{bibnamehash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{authorbibnamehash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{authornamehash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{authorfullhash}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \strng{authorfullhashraw}{ac46dc0f06f374c3e3adac7cdebe42ab}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{4th}
+      \field{title}{Computers as Components: Principles of Embedded Computing System Design}
+      \field{year}{2017}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

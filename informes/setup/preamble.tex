@@ -1,0 +1,56 @@
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,english]{babel}
+\spanishdecimal{.}
+\usepackage[document]{ragged2e}
+%\setlength{\RaggedRightParindent}{0pt}
+
+% Ajuste de márgenes y espacio para el encabezado
+\usepackage[margin=2.5cm, headheight=28pt, top=3cm]{geometry} 
+
+\usepackage{helvet} % Tipografía Arial / Helvetica
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx}
+\usepackage{fancyhdr} % Paquete para gestión de encabezados y pies de página
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\usepackage{lipsum}
+
+% ==============================================================================
+% CONFIGURACIÓN DEL LOGO EN EL ENCABEZADO (HEADER)
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{} % Limpia estilos previos de encabezado y pie de página
+\renewcommand{\headrulewidth}{0pt} % Elimina la línea horizontal superior (opcional)
+
+% Logo alineado arriba a la derecha en páginas generales
+\fancyhead[R]{\includegraphics[height=1.2cm]{img/logo.png}}
+
+% Configuración para que la primera página también conserve el logo en el encabezado
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[R]{\includegraphics[height=1.2cm]{img/logo.png}}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% ==============================================================================
+% CONFIGURACIÓN DE BIBLIOGRAFÍA FLEXIBLE (BibLaTeX)
+% ==============================================================================
+\usepackage[backend=biber, style=apa]{biblatex}
+
+% Configuración de hipervínculos
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+}
+
+% Formato de secciones en mayúsculas
+\titleformat{\section}
+  {\normalfont\bfseries}{\thesection.}{0.5em}{\MakeUppercase}

@@ -1,0 +1,37 @@
+\ifx\estilo\apa
+	\input{sections/introduccion}
+	\newpage
+	\input{sections/objetivos}
+	\newpage
+	%\input{sections/marco_referencial}
+	%\input{sections/metodologia}
+	%\input{sections/simulaciones}
+	%\input{sections/resultados}
+	%\input{sections/analisis}
+	\input{sections/contenido}
+	\newpage
+	\input{sections/conclusiones}
+	\newpage
+	\small \printbibliography
+	\newpage
+	\appendix
+	\input{sections/anexos}	
+\else
+    \input{sections/abstract} 
+	\input{sections/introduccion}
+	\input{sections/objetivos}
+	%\input{sections/marco_referencial}
+	%\input{sections/metodologia}
+	%\input{sections/simulaciones}
+	%\input{sections/resultados}
+	%\input{sections/analisis}
+	\input{sections/contenido}
+	\input{sections/conclusiones}
+	\appendices
+	\input{sections/anexos}
+	\input{sections/agradecimientos}
+	{\small \printbibliography}
+	\input{sections/biografias}
+\fi
+
+

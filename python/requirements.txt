@@ -1,0 +1,8 @@
+pin
+numpy
+matplotlib
+scipy
+roboticstoolbox-python
+swift-sim
+spyder-kernels==3.0.*
+PyQt5
